@@ -1,10 +1,10 @@
 Install `MessageWindowWPF` nuget package.
 
 # Current types
-- [MessageBox](##MessageBox)
-- [InputBox](##InputBox)
-- [Prompt](##Prompt)
-- [Toast](##Toast)
+- [MessageBox](#MessageBox)
+- [InputBox](#InputBox)
+- [Prompt](#Prompt)
+- [Toast](#Toast)
 
 ## MessageBox 
 ![MessageBox](https://github.com/tp1415926535/MessageWindowWPF/blob/master/ScreenShot/MessageBox1.jpg)       
