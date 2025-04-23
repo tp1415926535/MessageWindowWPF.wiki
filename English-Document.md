@@ -1,10 +1,12 @@
 Install `MessageWindowWPF` nuget package.
-- [MessageBox](#MessageBox)
-- [InputBox](#InputBox)
-- [Prompt](#Prompt)
-- [Toast](#Toast)
 
-# MessageBox 
+# Current types
+- [MessageBox](##MessageBox)
+- [InputBox](##InputBox)
+- [Prompt](##Prompt)
+- [Toast](##Toast)
+
+## MessageBox 
 ![MessageBox](https://github.com/tp1415926535/MessageWindowWPF/blob/master/ScreenShot/MessageBox1.jpg)       
       
 Except for the absence of the MessageBoxOptions parameter, all other features are seamlessly integrated with the original version.   
@@ -68,7 +70,7 @@ using MessageWindowWPF;
     Console.WriteLine(inputBox.value);
 ```
 
-# Prompt
+## Prompt
 ![Prompt](https://github.com/tp1415926535/MessageWindowWPF/blob/master/ScreenShot/Prompt1.jpg)      
 
 Fade-in and fade-out cues, support countdown and double click to close.
@@ -99,7 +101,7 @@ using MessageWindowWPF;
   Prompt.Show("Show text");
 ```
 
-# Toast
+## Toast
 ![Toast-long](https://github.com/tp1415926535/MessageWindowWPF/blob/master/ScreenShot/Toast-long.png)   
 Notification in the bottom right corner of the desktop, imitating the default notification of the Windows system.
 *(Due to Microsoft's official UWP package forcing the specification of Windows version and causing issues with publishing a single exe, I implemented this notification on my own)*
