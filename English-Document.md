@@ -105,30 +105,32 @@ using MessageWindowWPF;
 ![Toast-long](https://github.com/tp1415926535/MessageWindowWPF/blob/master/ScreenShot/Toast-long.png)   
 Notification in the bottom right corner of the desktop, imitating the default notification of the Windows system.
 *(Due to Microsoft's official UWP package forcing the specification of Windows version and causing issues with publishing a single exe, I implemented this notification on my own)*
+
 ```c#
 using MessageWindowWPF;
 
-var toastData = new ToastData()
-{
-    Title = "Application name",
-    Header = "Notification prompt title",
-    //Icon = new BitmapImage(new Uri("/Resouces/logo.png", UriKind.RelativeOrAbsolute)),
-};
-toastData.Contents.Add("Notification Details");
-ToastWindow.Show(toastData);
+new ToastWindowBuilder()
+    .SetTitle("Application name")
+    .SetIcon(new Uri("/Resources/logo.png", UriKind.RelativeOrAbsolute))
+    .SetHeader("Notification prompt title")
+    .AddContent("Notification Details")
+    .Show();
 ```
-`ToastData` contains all display content, and the field descriptions are as follows:
-- Time：create time string
-- Icon：application icon
-- Title：application name
-- Header：Notification title
-- Contents：String list, each item represents a line
-- HeadImage：displayed above the title
-- BodyImage：displayed below the content and above the button.
-- Buttons：Button text and corresponding events, each button is evenly distributed in width
-- CustomAudioPath：Customize the path for playing sound effects
-- Duration：Notification duration, default is 7 seconds. If it is less than or equal to 0, it will always be displayed until manually turned off
-- Mute：Notify whether to mute
+The `ToastWindowBuilder` support following setting：
+- `SetTime(string time)`：create time string
+- `SetIcon(Uri uri)`：application icon
+- `SetTitle(string text)`：application name
+- `SetLargeIcon(Uri uri, bool isCircle = false)`：large icon
+- `SetHeader(string text)`：Notification title
+- `AddContent(string text)`：Notification Details, each item represents a line
+- `SetHeadImage(Uri uri)`：image which displayed above the title
+- `SetBodyImage(Uri uri)`：image which displayed below the content and above the button.
+- `AddButton(string text, Action action)`：Button text and corresponding events, each button is evenly distributed in width
+- `SetAudioPath(string file)`：Customize the path for playing sound effects
+- `SetDuration(int seconds)`：Notification duration, default is 7 seconds. If it is less than or equal to 0, it will always be displayed until manually turned off
+- `KeepDisplay()`：Always be displayed until manually turned off
+- `Mute()`：Notify whether to mute
+- `Show()`：show the toast
 
 You can also customize some configurations：
 ```csharp
@@ -149,9 +151,3 @@ MessageSetting.ToastDoubleClickClose = true;
 # Additional information
 * Because there are only four buttons, the current text only comes with Chinese and English. 
 The default is displayed in the current language. Alternatively, you can set it manually by changing the value of **"MessageSetting.settings.UIculture"**. 
-
-# Version   
-* v2.0.0 2025/04/22 Added a notification in the bottom right corner of the desktop imitating the Windows system. Style code optimization, unification, and adjustment.
-* v1.2.0 2025/03/21 Fix a static variable that causes a problem with the result of closing the window directly.
-* v1.1.0 2022/11/06 added support for light and dark themes, simplified settings, and allowed for full customization of colors.
-* v1.0.0 2022/12/07 Basic features. 
